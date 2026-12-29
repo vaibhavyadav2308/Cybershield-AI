@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield AI</title>
+        <style>
+.result-card {
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 500px;
+    color: white;
+    text-align: left;
+}
+
+.result-card h2 {
+    margin-top: 0;
+    color: #60a5fa;
+}
+
+.result-card p {
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.low-risk {
+    border: 2px solid #22c55e;
+    background: #052e16;
+}
+
+.low-risk h2 {
+    color: #22c55e;
+}
+
+.medium-risk {
+    border: 2px solid #eab308;
+    background: #422006;
+}
+
+.medium-risk h2 {
+    color: #eab308;
+}
+
+.high-risk {
+    border: 2px solid #ef4444;
+    background: #450a0a;
+}
+
+.high-risk h2 {
+    color: #ef4444;
+}
+
+.risk-progress {
+    width: 100%;
+    height: 12px;
+    background: #334155;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.risk-progress-bar {
+    height: 100%;
+    background: #22c55e;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.dashboard {
+    background: #172554;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 25px auto;
+    max-width: 850px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.dashboard h2 {
+    width: 100%;
+    color: #38bdf8;
+}
+.dashboard h2 {
+    width: 100%;
+    color: #38bdf8;
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.dashboard-card {
+    background: #1e3a8a;
+    padding: 20px;
+    border-radius: 12px;
+    flex: 1 1 140px;
+    text-align: center;
+    border: 1px solid #3b82f6;
+}
+.dashboard-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-card h3 {
+    color: #bfdbfe;
+    font-size: 16px;
+}
+
+.dashboard-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+}
+.dashboard-card small {
+    display: block;
+    color: #bfdbfe;
+    font-size: 12px;
+    margin-top: 8px;
+}
+.history-section {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 15px;
+}
+
+.history-section h2 {
+    color: #38bdf8;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.history-item {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+    color: white;
+    transition: transform 0.3s ease;
+}
+
+.history-item:hover {
+    transform: translateX(5px);
+    border-color: #38bdf8;
+}
+
+.history-item p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+.clear-btn {
+    display: inline-block;
+    background: #dc2626;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: 0.3s ease;
+}
+
+.clear-btn:hover {
+    background: #991b1b;
+    transform: translateY(-2px);
+}
+.history-section > h2{
+    font-size: 24px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 12px;
+}
+.history-item p:first-child {
+    color: #38bdf8;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.history-item p:nth-child(2) {
+    color: #facc15;
+}
+
+.history-item p:nth-child(3) {
+    color: #4ade80;
+}
+
+.history-item p:nth-child(4) {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+.overview-dashboard {
+    background: #0f172a;
+    border: 1px solid #0ea5e9;
+    box-shadow: 0 5px 20px rgba(14, 165, 233, 0.15);
+}
+
+.overview-dashboard h2 {
+    color: #38bdf8;
+}
+.overview-dashboard .dashboard-card {
+    background: #0c4a6e;
+    border: 1px solid #38bdf8;
+}
+
+.overview-dashboard .dashboard-card h3 {
+    color: #e0f2fe;
+}
+
+.overview-dashboard .dashboard-card p {
+    color: #ffffff;
+}
+.overview-dashboard .dashboard-card {
+    transition: all 0.3s ease;
+}
+
+.overview-dashboard .dashboard-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(56, 189, 248, 0.25);
+    border-color: #7dd3fc;
+}
+
+</style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>🛡️ CyberShield AI</h1>
+        <p>AI Powered Cybersecurity Protection</p>
+    </header>
+
+    <div class="container">
+        <div class="box">
+            <h2>Welcome to CyberShield AI</h2>
+
+            <p>
+                Protect yourself from phishing
+                and suspicious websites.
+            </p>
+
+            
+            <form method="POST">
+    <input type="url" name="url"
+       placeholder="https://example.com" required>
+    <br>
+    <button type="submit">Scan URL</button>
+</form>
+
+{% if result %}
+<div class="result-card
+    {% if 'HIGH RISK' in result %}high-risk
+    {% elif 'MEDIUM RISK' in result %}medium-risk
+    {% elif 'LOW RISK' in result %}low-risk
+    {% endif %}">
+
+    <h2>🛡️ Security Analysis Report</h2>
+    <p>{{ result }}</p>
+
+
+    <div class="risk-progress">
+        <div class="risk-progress-bar"
+             style="width: {{ result_score }}%;">
+        </div>
+    </div>
+
+</div>
+{% endif %}
+{% if vt_status %}
+<div class="dashboard overview-dashboard">
+    <h2>🛡️ VirusTotal Security Report</h2>
+
+    <div class="dashboard-card">
+        <h3>🔴 Malicious</h3>
+        <p>{{ vt_stats.malicious }}</p>
+        <small>Malicious detections</small>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>🟡 Suspicious</h3>
+        <p>{{ vt_stats.suspicious }}</p>
+        <small>Suspicious detections</small>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>🟢 Harmless</h3>
+        <p>{{ vt_stats.harmless }}</p>
+        <small>Harmless classifications</small>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>🔵 Undetected</h3>
+        <p>{{ vt_stats.undetected }}</p>
+        <small>No detection verdict</small>
+    </div>
+</div>
+{% endif %}
+
+            <br>
+
+            
+        </div>
+    </div>
+
+    
+    <div class="dashboard overview-dashboard">
+    <h2>🛡️ Security Overview</h2>
+
+    <div class="dashboard-card">
+    <h3>📊 Total URLs</h3>
+    <p>{{ total_scans }}</p>
+    <small>All URLs scanned</small>
+</div>
+
+<div class="dashboard-card">
+    <h3>🟢 Low Risk</h3>
+    <p>{{ low_risk }}</p>
+    <small>Low-risk URLs detected</small>
+</div>
+
+    <div class="dashboard-card">
+        <h3>🟡 Suspicious URLs</h3>
+        <p>{{ medium_risk }}</p>
+        <small> URLs requiring attention</small>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>🔴 Dangerous URLs</h3>
+        <p>{{ high_risk }}</p>
+        <small>High-risk URLs detected</small>
+    </div>
+</div>
+<div class="analytics-section">
+
+    <h2>📈 Advanced Security Analytics</h2>
+
+    <div class="dashboard-card">
+        <h3>🛡️ Security Summary</h3>
+
+        <p>Total Scans: {{ total_scans }}</p>
+        <p>Safe URLs: {{ low_risk }}</p>
+        <p>Suspicious URLs: {{ medium_risk }}</p>
+        <p>Dangerous URLs: {{ high_risk }}</p>
+    </div>
+
+</div>
+<div class="dashboard-card chart-card">
+
+    <h3>📊 Risk Distribution</h3>
+
+    <div class="risk-bar">
+        <p>🟢 Low Risk: {{ low_risk }}</p>
+        <progress value="{{ low_risk }}" max="{{ total_scans if total_scans > 0 else 1 }}"></progress>
+    </div>
+
+    <div class="risk-bar">
+        <p>🟡 Suspicious: {{ medium_risk }}</p>
+        <progress value="{{ medium_risk }}" max="{{ total_scans if total_scans > 0 else 1 }}"></progress>
+    </div>
+
+    <div class="risk-bar">
+        <p>🔴 Dangerous: {{ high_risk }}</p>
+        <progress value="{{ high_risk }}" max="{{ total_scans if total_scans > 0 else 1 }}"></progress>
+    </div>
+
+</div>
+<div class="history-section">
+    <h2>🕒 Recent Security Scans</h2>
+    <input
+    type="text"
+    id="historySearch"
+    placeholder="🔍 Search scanned URLs..."
+    class="history-search"
+>
+<p class="history-subtitle">
+    Track your previously scanned URLs and their security status.
+</p>
+    {% if scan_history %}
+        {% for item in scan_history %}
+            <div class="history-item">
+                <p>URL: {{ item.url }}</p>
+                <p>Risk Score: {{ item.score }}/100</p>
+                <p>Status: {{ item.status }}</p>
+                <p>Scan Date & Time: {{ item.timestamp }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No scan history yet.</p>
+    {% endif %}
+    <a href="/export-history" class="export-btn">
+    📥 Export Scan History
+</a>
+<a href="/export-json" class="export-btn">
+    📥 Download JSON
+</a>
+    <a href="/clear-history" class="clear-btn"
+   onclick="return confirm('Are you sure you want to clear all scan history?');">
+    Clear History
+</a>
+</div>
+<footer>
+        <p>CyberShield AI | Security for Everyone</p>
+    </footer>
+    <script>
+const searchInput = document.getElementById("historySearch");
+
+searchInput.addEventListener("input", function () {
+    const searchValue = this.value.toLowerCase();
+
+    const historyItems = document.querySelectorAll(".history-item");
+
+    historyItems.forEach(function (item) {
+        const url = item.textContent.toLowerCase();
+
+        if (url.includes(searchValue)) {
+            item.style.display = "";
+        } else {
+            item.style.display = "none";
+        }
+    });
+});
+</script>
+</body>
+    
+</html>
